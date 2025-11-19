@@ -4,13 +4,18 @@ from .models import Host
 from .forms import HostForm
 from django.views.decorators.http import require_POST
 from django.http import JsonResponse
+from django.contrib.auth import authenticate, login, logout
+from django.contrib.auth.decorators import login_required
+from django.contrib.auth.forms import UserCreationForm
 import json
 
 # Create your views here.
+@login_required
 def index(request):
     host_list = Host.objects.all()
     return render(request, "main.html", {"host_list": host_list})
 
+@login_required
 def add(request):
     if request.method == 'POST':
         form = HostForm(request.POST)
@@ -26,6 +31,7 @@ def add(request):
     return render(request, 'add.html', {'form': form})
 
 
+@login_required
 def edit(request, pk):
     host = get_object_or_404(Host, pk=pk)
     if request.method == 'POST':
@@ -43,11 +49,44 @@ def edit(request, pk):
     return render(request, 'edit.html', {'form': form, 'host': host})
 
 
+@login_required
 @require_POST
 def delete(request, pk):
     host = get_object_or_404(Host, pk=pk)
     host.delete()
     return redirect('index')
+
+@login_required
+def delete_confirm(request, pk):
+    host = get_object_or_404(Host, pk=pk)
+    return render(request, 'delete.html', {"host": host})
+
+# 登录/注册/退出
+def login_view(request):
+    next_url = request.GET.get('next') or request.POST.get('next') or '/'
+    if request.method == 'POST':
+        username = request.POST.get('username', '').strip()
+        password = request.POST.get('password', '')
+        user = authenticate(request, username=username, password=password)
+        if user is not None:
+            login(request, user)
+            return redirect(next_url)
+        return render(request, 'login.html', {'error': '用户名或密码错误', 'next': next_url})
+    return render(request, 'login.html', {'next': next_url})
+
+def logout_view(request):
+    logout(request)
+    return redirect('/login/')
+
+def register(request):
+    if request.method == 'POST':
+        form = UserCreationForm(request.POST)
+        if form.is_valid():
+            user = form.save()
+            login(request, user)
+            return redirect('/')
+        return render(request, 'register.html', {'form': form})
+    return render(request, 'register.html', {'form': UserCreationForm()})
 
 @csrf_exempt
 @require_POST

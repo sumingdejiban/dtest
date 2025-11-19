@@ -15,16 +15,44 @@
       $('.sidebar-menu').tree()
     })
   </script>
-
   <!-- Delete modal trigger binding -->
   <script>
     $(function(){
-      // Use delegated binding to cover dynamically loaded rows
       $(document).on('click', '.btn-delete', function(e){
         e.preventDefault();
         var url = $(this).data('url');
         $('#deleteConfirmForm').attr('action', url);
         $('#deleteConfirmModal').modal('show');
+      });
+    });
+  </script>
+  <!-- Ellipsis + expand/collapse for long texts -->
+  <script>
+    $(function(){
+      // 初始化：若未溢出则隐藏“展开”按钮
+      $('.truncate').each(function(){
+        var span = $(this).find('.truncate-text')[0];
+        var toggle = $(this).find('.toggle-text');
+        if (!span || !toggle.length) return;
+        // 使用原始样式判断是否溢出
+        if (span.scrollWidth <= span.clientWidth) {
+          toggle.hide();
+        }
+      });
+
+      // 切换展开/收起
+      $(document).on('click', '.toggle-text', function(e){
+        e.preventDefault();
+        var $btn = $(this);
+        var $span = $btn.closest('.truncate').find('.truncate-text');
+        var expanded = $span.hasClass('expanded');
+        if (expanded) {
+          $span.removeClass('expanded');
+          $btn.text('展开');
+        } else {
+          $span.addClass('expanded');
+          $btn.text('收起');
+        }
       });
     });
   </script>

@@ -56,3 +56,29 @@ id_rsa_2048
 
 # weixin
 wxpfiles/
+
+# Merge tool backup files (do not commit)
+agent/win_*_BACKUP_*.py
+agent/win_*_LOCAL_*.py
+agent/win_*_REMOTE_*.py
+agent/win_*_BASE_*.py
+agent/win_BACKUP_1793.py
+agent/win_BACKUP_1854.py
+agent/win_BACKUP_1915.py
+agent/win_BACKUP_2000.py
+agent/win_BACKUP_2062.py
+agent/win_BASE_1793.py
+agent/win_BASE_1854.py
+agent/win_BASE_1915.py
+agent/win_BASE_2000.py
+agent/win_BASE_2062.py
+agent/win_LOCAL_1793.py
+agent/win_LOCAL_1854.py
+agent/win_LOCAL_1915.py
+agent/win_LOCAL_2000.py
+agent/win_LOCAL_2062.py
+agent/win_REMOTE_1793.py
+agent/win_REMOTE_1854.py
+agent/win_REMOTE_1915.py
+agent/win_REMOTE_2000.py
+agent/win_REMOTE_2062.py

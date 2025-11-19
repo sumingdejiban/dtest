@@ -5,10 +5,10 @@ from django.db import models
 class Host(models.Model):
     hostname = models.CharField(max_length=255, unique=True, verbose_name="主机名", blank=False)
     ip = models.GenericIPAddressField(verbose_name="IP地址", blank=False)
-    disk = models.CharField(max_length=55, verbose_name="磁盘", blank=True, null=True)
-    mem = models.CharField(max_length=55, verbose_name="内存", blank=True, null=True)
-    cpu = models.CharField(max_length=55, verbose_name="CPU", blank=True, null=True)
-    desc = models.CharField(max_length=55, verbose_name="描述", blank=True, null=True)
+    disk = models.TextField(verbose_name="磁盘", blank=True, null=True)
+    mem = models.TextField(verbose_name="内存", blank=True, null=True)
+    cpu = models.TextField(verbose_name="CPU", blank=True, null=True)
+    desc = models.CharField(max_length=255, verbose_name="描述", blank=True, null=True)
 
     def __str__(self):
         return self.hostname

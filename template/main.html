@@ -50,10 +50,30 @@
                 <td>{{ forloop.counter }}</td>
                 <td>{{ h.hostname }}</td>
                 <td>{{ h.ip }}</td>
-                <td>{{ h.disk }}</td>
-                <td>{{ h.mem }}</td>
-                <td>{{ h.cpu }}</td>
-                <td>{{ h.desc }}</td>
+                <td>
+                  <div class="truncate">
+                    <span class="truncate-text">{{ h.disk|default_if_none:'' }}</span>
+                    <a href="#" class="toggle-text btn btn-link btn-xs">展开</a>
+                  </div>
+                </td>
+                <td>
+                  <div class="truncate">
+                    <span class="truncate-text">{{ h.mem|default_if_none:'' }}</span>
+                    <a href="#" class="toggle-text btn btn-link btn-xs">展开</a>
+                  </div>
+                </td>
+                <td>
+                  <div class="truncate">
+                    <span class="truncate-text">{{ h.cpu|default_if_none:'' }}</span>
+                    <a href="#" class="toggle-text btn btn-link btn-xs">展开</a>
+                  </div>
+                </td>
+                <td>
+                  <div class="truncate">
+                    <span class="truncate-text">{{ h.desc|default_if_none:'' }}</span>
+                    <a href="#" class="toggle-text btn btn-link btn-xs">展开</a>
+                  </div>
+                </td>
                 <td>
                   <a href="{% url 'edit' h.id %}" class="btn btn-sm btn-primary">编辑</a>
                   <a href="#" class="btn btn-sm btn-danger btn-delete" data-url="{% url 'delete' h.id %}" style="margin-left:6px;">删除</a>
@@ -74,7 +94,6 @@
       <!-- /.box-footer-->
     </div>
     <!-- /.box -->
-
     <!-- Delete confirm modal -->
     <div class="modal fade" id="deleteConfirmModal" tabindex="-1" role="dialog" aria-labelledby="deleteConfirmLabel">
       <div class="modal-dialog" role="document">
@@ -96,6 +115,7 @@
         </div>
       </div>
     </div>
+    
 
     
 

@@ -1,4 +1,4 @@
-  <!-- Bootstrap 3.3.7 -->
+<!-- Bootstrap 3.3.7 -->
   <link rel="stylesheet" href="/static/bower_components/bootstrap/dist/css/bootstrap.min.css">
   <!-- Font Awesome -->
   <link rel="stylesheet" href="/static/bower_components/font-awesome/css/font-awesome.min.css">
@@ -19,3 +19,28 @@
 
   <!-- Google Font -->
   <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,600,700,300italic,400italic,600italic">
+  <style>
+    /* 统一的省略样式容器 */
+    .truncate {
+      max-width: 280px; /* 控制单元格显示宽度 */
+    }
+    .truncate .truncate-text {
+      display: inline-block;
+      max-width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      vertical-align: middle;
+    }
+    .truncate .truncate-text.expanded {
+      white-space: normal;
+      overflow: visible;
+      text-overflow: clip;
+      word-break: break-all; /* 让长字符串可换行 */
+      display: inline;
+    }
+    .truncate .toggle-text {
+      margin-left: 8px;
+      padding: 0;
+    }
+  </style>

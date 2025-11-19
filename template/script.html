@@ -10,8 +10,21 @@
 <script src="/static/dist/js/adminlte.min.js"></script>
 <!-- AdminLTE for demo purposes -->
 <script src="/static/dist/js/demo.js"></script>
-<script>
-  $(document).ready(function () {
-    $('.sidebar-menu').tree()
-  })
-</script>
+  <script>
+    $(document).ready(function () {
+      $('.sidebar-menu').tree()
+    })
+  </script>
+
+  <!-- Delete modal trigger binding -->
+  <script>
+    $(function(){
+      // Use delegated binding to cover dynamically loaded rows
+      $(document).on('click', '.btn-delete', function(e){
+        e.preventDefault();
+        var url = $(this).data('url');
+        $('#deleteConfirmForm').attr('action', url);
+        $('#deleteConfirmModal').modal('show');
+      });
+    });
+  </script>

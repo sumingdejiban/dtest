@@ -1,6 +1,7 @@
 from django.shortcuts import render, HttpResponse, redirect, get_object_or_404
 from .models import Host
 from .forms import HostForm
+from django.views.decorators.http import require_POST
 
 # Create your views here.
 def index(request):
@@ -37,4 +38,15 @@ def edit(request, pk):
     else:
         form = HostForm(instance=host)
     return render(request, 'edit.html', {'form': form, 'host': host})
+
+
+@require_POST
+def delete(request, pk):
+    host = get_object_or_404(Host, pk=pk)
+    host.delete()
+    return redirect('index')
+
+def delete_confirm(request, pk):
+    host = get_object_or_404(Host, pk=pk)
+    return render(request, 'delete.html', {"host": host})
          

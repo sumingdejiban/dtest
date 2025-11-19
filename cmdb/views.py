@@ -1,6 +1,7 @@
-from django.shortcuts import render, HttpResponse, redirect
+from django.shortcuts import render, HttpResponse, redirect, get_object_or_404
 from .models import Host
 from .forms import HostForm
+
 # Create your views here.
 def index(request):
     host_list = Host.objects.all()
@@ -19,4 +20,21 @@ def add(request):
     else:
         form = HostForm()
     return render(request, 'add.html', {'form': form})
+
+
+def edit(request, pk):
+    host = get_object_or_404(Host, pk=pk)
+    if request.method == 'POST':
+        form = HostForm(request.POST, instance=host)
+        if form.is_valid():
+            form.save()
+            # 保存成功后提示，并由前端在 0.5 秒后跳转回列表
+            return render(request, 'edit.html', {
+                'form': HostForm(instance=host),
+                'submitted': True,
+                'host': host,
+            })
+    else:
+        form = HostForm(instance=host)
+    return render(request, 'edit.html', {'form': form, 'host': host})
          
